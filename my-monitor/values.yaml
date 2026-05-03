@@ -1,19 +1,11 @@
-database_prod:
-  dbname: "db_mysql"
-  dbtable: "music"
-database_test:
-  dbname: "db_mysql"
-  dbtable: "music"
-
-# service_type should be NodePort, ClusterIP or LoadBalancer
-service_type: NodePort
+service_type: LoadBalancer
 replicas: 1
 
 ingress:
-  enabled: true
+  enabled: false
 
 pod:
-  image: "supergiantkir/animals"
-  tag: "bear"
-  target_port: 80
+  image: "snoopa/uptime-kuma"
+  tag: "1"
+  target_port: 3001
   port: 80
